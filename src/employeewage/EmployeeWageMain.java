@@ -2,25 +2,25 @@ package employeewage;
 
 public class EmployeeWageMain {
 
-    static final int WAGE_PER_HOUR = 20;
-    static final int MAX_WORKING_DAYS = 20;
-    static final int MAX_WORKING_HOURS = 100;
-
     public static void main(String[] args) {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        computeEmployeeWage();
+        computeEmployeeWage("DMart", 20, 20, 100);
+        computeEmployeeWage("Reliance", 25, 22, 110);
     }
 
-    public static void computeEmployeeWage() {
+    public static void computeEmployeeWage(String company,
+                                           int wagePerHour,
+                                           int maxWorkingDays,
+                                           int maxWorkingHours) {
 
         int totalWorkingDays = 0;
         int totalWorkingHours = 0;
         int totalEmpWage = 0;
 
-        while (totalWorkingDays < MAX_WORKING_DAYS &&
-                totalWorkingHours < MAX_WORKING_HOURS) {
+        while (totalWorkingDays < maxWorkingDays &&
+                totalWorkingHours < maxWorkingHours) {
 
             totalWorkingDays++;
 
@@ -42,11 +42,9 @@ public class EmployeeWageMain {
             }
 
             totalWorkingHours += empHrs;
-            totalEmpWage += empHrs * WAGE_PER_HOUR;
+            totalEmpWage += empHrs * wagePerHour;
         }
 
-        System.out.println("Total Working Days: " + totalWorkingDays);
-        System.out.println("Total Working Hours: " + totalWorkingHours);
-        System.out.println("Total Employee Wage: " + totalEmpWage);
+        System.out.println(company + " Total Wage: " + totalEmpWage);
     }
 }
