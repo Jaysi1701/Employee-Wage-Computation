@@ -1,12 +1,13 @@
 package employeewage;
 
+import java.util.ArrayList;
+
 public class EmpWageBuilder implements IEmpWageBuilder {
 
-    CompanyEmpWage[] companyArray;
-    int totalCompanies = 0;
+    ArrayList<CompanyEmpWage> companyList;
 
     public EmpWageBuilder() {
-        companyArray = new CompanyEmpWage[10];
+        companyList = new ArrayList<>();
     }
 
     public void addCompany(String company,
@@ -14,20 +15,19 @@ public class EmpWageBuilder implements IEmpWageBuilder {
                            int maxWorkingDays,
                            int maxWorkingHours) {
 
-        companyArray[totalCompanies] =
-                new CompanyEmpWage(company,
+        companyList.add(
+                new CompanyEmpWage(
+                        company,
                         wagePerHour,
                         maxWorkingDays,
-                        maxWorkingHours);
-
-        totalCompanies++;
+                        maxWorkingHours
+                )
+        );
     }
 
     public void computeWages() {
 
-        for (int i = 0; i < totalCompanies; i++) {
-
-            CompanyEmpWage company = companyArray[i];
+        for (CompanyEmpWage company : companyList) {
 
             int totalWorkingDays = 0;
             int totalWorkingHours = 0;
@@ -42,12 +42,15 @@ public class EmpWageBuilder implements IEmpWageBuilder {
                 int empHrs = 0;
 
                 switch (empCheck) {
+
                     case 1:
                         empHrs = 8;
                         break;
+
                     case 2:
                         empHrs = 4;
                         break;
+
                     default:
                         empHrs = 0;
                 }
