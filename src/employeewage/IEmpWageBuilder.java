@@ -8,4 +8,6 @@ public interface IEmpWageBuilder {
                     int maxWorkingHours);
 
     void computeWages();
+
+    int getTotalWage(String company);
 }

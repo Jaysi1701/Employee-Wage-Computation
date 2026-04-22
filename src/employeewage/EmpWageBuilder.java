@@ -42,15 +42,12 @@ public class EmpWageBuilder implements IEmpWageBuilder {
                 int empHrs = 0;
 
                 switch (empCheck) {
-
                     case 1:
                         empHrs = 8;
                         break;
-
                     case 2:
                         empHrs = 4;
                         break;
-
                     default:
                         empHrs = 0;
                 }
@@ -66,5 +63,17 @@ public class EmpWageBuilder implements IEmpWageBuilder {
             company.setTotalEmpWage(totalEmpWage);
             System.out.println(company);
         }
+    }
+
+    public int getTotalWage(String companyName) {
+
+        for (CompanyEmpWage company : companyList) {
+
+            if (company.company.equalsIgnoreCase(companyName)) {
+                return company.totalEmpWage;
+            }
+        }
+
+        return 0;
     }
 }
