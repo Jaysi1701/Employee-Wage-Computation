@@ -6,19 +6,27 @@ public class EmployeeWageMain {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        int isPresent = 1;
-        int attendance = (int) (Math.random() * 2);
+        int fullTime = 1;
+        int partTime = 2;
 
+        int empCheck = (int) (Math.random() * 3);
+
+        int empHrs = 0;
         int wagePerHour = 20;
-        int fullDayHour = 8;
-        int dailyWage = 0;
+        int dailyWage;
 
-        if (attendance == isPresent) {
-            System.out.println("Employee is Present");
-            dailyWage = wagePerHour * fullDayHour;
+        if (empCheck == fullTime) {
+            empHrs = 8;
+            System.out.println("Employee is Full Time");
+        } else if (empCheck == partTime) {
+            empHrs = 4;
+            System.out.println("Employee is Part Time");
         } else {
+            empHrs = 0;
             System.out.println("Employee is Absent");
         }
+
+        dailyWage = empHrs * wagePerHour;
 
         System.out.println("Daily Employee Wage: " + dailyWage);
     }
