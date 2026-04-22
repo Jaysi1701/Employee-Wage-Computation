@@ -1,6 +1,6 @@
 package employeewage;
 
-public class EmpWageBuilder {
+public class EmpWageBuilder implements IEmpWageBuilder {
 
     CompanyEmpWage[] companyArray;
     int totalCompanies = 0;

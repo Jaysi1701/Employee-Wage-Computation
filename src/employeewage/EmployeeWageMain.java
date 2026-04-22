@@ -6,7 +6,7 @@ public class EmployeeWageMain {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        EmpWageBuilder builder = new EmpWageBuilder();
+        IEmpWageBuilder builder = new EmpWageBuilder();
 
         builder.addCompany("DMart", 20, 20, 100);
         builder.addCompany("Reliance", 25, 22, 110);
