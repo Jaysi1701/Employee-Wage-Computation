@@ -6,16 +6,12 @@ public class EmployeeWageMain {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        EmpWageBuilder dmart =
-                new EmpWageBuilder("DMart", 20, 20, 100);
+        EmpWageBuilder builder = new EmpWageBuilder();
 
-        EmpWageBuilder reliance =
-                new EmpWageBuilder("Reliance", 25, 22, 110);
+        builder.addCompany("DMart", 20, 20, 100);
+        builder.addCompany("Reliance", 25, 22, 110);
+        builder.addCompany("Amazon", 30, 24, 120);
 
-        dmart.computeEmployeeWage();
-        reliance.computeEmployeeWage();
-
-        dmart.printWage();
-        reliance.printWage();
+        builder.computeWages();
     }
 }
