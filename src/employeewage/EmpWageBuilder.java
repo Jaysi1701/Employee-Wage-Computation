@@ -55,8 +55,12 @@ public class EmpWageBuilder implements IEmpWageBuilder {
                         empHrs = 0;
                 }
 
+                int dailyWage = empHrs * company.wagePerHour;
+
+                company.dailyWages.add(dailyWage);
+
                 totalWorkingHours += empHrs;
-                totalEmpWage += empHrs * company.wagePerHour;
+                totalEmpWage += dailyWage;
             }
 
             company.setTotalEmpWage(totalEmpWage);
