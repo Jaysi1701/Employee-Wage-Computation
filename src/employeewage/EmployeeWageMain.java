@@ -6,31 +6,33 @@ public class EmployeeWageMain {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        int empCheck = (int) (Math.random() * 3);
-
-        int empHrs = 0;
         int wagePerHour = 20;
-        int dailyWage;
+        int totalWorkingDays = 20;
+        int totalEmpWage = 0;
 
-        switch (empCheck) {
+        for (int day = 1; day <= totalWorkingDays; day++) {
 
-            case 1:
-                empHrs = 8;
-                System.out.println("Employee is Full Time");
-                break;
+            int empCheck = (int) (Math.random() * 3);
+            int empHrs = 0;
 
-            case 2:
-                empHrs = 4;
-                System.out.println("Employee is Part Time");
-                break;
+            switch (empCheck) {
 
-            default:
-                empHrs = 0;
-                System.out.println("Employee is Absent");
+                case 1:
+                    empHrs = 8;
+                    break;
+
+                case 2:
+                    empHrs = 4;
+                    break;
+
+                default:
+                    empHrs = 0;
+            }
+
+            int dailyWage = empHrs * wagePerHour;
+            totalEmpWage += dailyWage;
         }
 
-        dailyWage = empHrs * wagePerHour;
-
-        System.out.println("Daily Employee Wage: " + dailyWage);
+        System.out.println("Monthly Employee Wage: " + totalEmpWage);
     }
 }
